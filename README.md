@@ -47,9 +47,9 @@ docker compose up -d
 ```bash
 docker compose logs -f web
 ```
-- Allez vers `http://localhost:8069`  ou votre url si ne pas lancer en local  
-- Créer la database  ou importer le dump/db.zip
-En cas d'une nouvelle db : 
+- Allez vers `http://localhost:8069`  ou votre url si ne pas lancer en local    
+- Créer la database  ou importer le dump/db.zip   
+En cas d'une nouvelle db :   
        1. Faite dans votre instance Odoo  : Apps → Mettre à jour la liste des applications ,   
        2. Rechercher  `eDrive Flotte`. 
        3. Cliquer sur `Installer`.    
@@ -58,11 +58,10 @@ En cas d'une nouvelle db :
 
 - En cas de redémarrage utiliser   
 ```bash 
-docker compose restart web
+docker compose restart web  
 ```
-- Après que vous avez terminés lancer la commande au dessous pour supprimer les container      
-(ajouter *-v* pour supprimer les volumes aussi)
-
+- Après que vous avez terminés lancer la commande au dessous pour supprimer les container        
+(ajouter *-v* pour supprimer les volumes aussi)   
 ```bash 
 docker compose down
 ```
@@ -71,9 +70,9 @@ docker compose down
 ### 2- Utiliser une instance local 
 
 
-- Copier le dossier `edrive_flotte` dans le répertoire `addons` de votre instance Odoo.   
-- Faite dans votre instance Odoo  : Apps → Mettre à jour la liste des applications ,       
-**!! faire attention cette module change le comportement du `stock_lot` !!**     
+- Copier le dossier `edrive_flotte` dans le répertoire `addons` de votre instance Odoo.    
+- Faite dans votre instance Odoo  : Apps → Mettre à jour la liste des applications ,        
+**!! faire attention cette module change le comportement du `stock_lot` !!**      
 - Rechercher  `eDrive Flotte`.     
 - Cliquer sur `Installer`.     
 
@@ -93,7 +92,7 @@ docker compose down
 
 ### Methode importation
 
-- Accéder  le url `http://localhost:8069/web/database/manager` si en local autre remplacer le localhost avec le votre   
+- Accéder  le url `http://localhost:8069/web/database/manager` si Odoo est lancé en local  
 - Importer le dump/db.zip dans Odoo  
 - Les utilisateurs existants (rôle , login/password) :   
         -  Superuser , admin/admin    
