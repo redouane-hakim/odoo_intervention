@@ -2,7 +2,9 @@
     "name": "eDrive Flotte",
     "version": "1.0",
     "depends": ["base" , "stock"],
-    "data": [ 
+    "data": [
+        "security/group.xml"
+        "security/ir.model.access.csv",
         "views/edrive_flotte_intervention_views.xml",
         "views/menu.xml"
     ],
