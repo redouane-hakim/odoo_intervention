@@ -13,3 +13,5 @@ class EdriveFlotteIntervention(models.Model):
         ('en_cours', 'En Cours'),
         ('cloturer', 'Cloturer'),
     ], string='State', default='ouvert')
+    vehicule_id = fields.Many2one('stock.lot', string='Vehicule', required=True)
+    type_vehicule = fields.Char(string='Type de véhicule', related='vehicule_id.vehicule_type')

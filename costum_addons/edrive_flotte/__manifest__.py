@@ -6,6 +6,7 @@
         "security/group.xml",
         "security/ir.model.access.csv",
         "views/edrive_flotte_intervention_views.xml",
+        "views/stock_lot_views.xml",
         "views/menu.xml"
     ],
     "application": True,

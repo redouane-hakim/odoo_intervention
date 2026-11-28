@@ -11,6 +11,8 @@
                 <field name="ref"/>
                 <field name="date"/>
                 <field name="state"/>
+                <field name="vehicule_id"/>
+                <field name="type_vehicule"/>
             </list>
         </field>
     </record>
@@ -35,6 +37,8 @@
                         <field name="ref"/>
                         <field name="description"/>
                         <field name="date"/>
+                        <field name="vehicule_id"/>
+                        <field name="type_vehicule"/>
                     </group>
                 </sheet>
             </form>
@@ -47,6 +51,7 @@
         <field name="arch" type="xml">
             <search>
                 <field name="state"/>
+                <field name="vehicule_id"/>
             </search>
         </field>
     </record>
