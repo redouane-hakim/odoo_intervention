@@ -31,6 +31,10 @@
                             <field name="name" placeholder="Name..."/>
                         </h1>
                     </div>
+                    <group>
+                        <field name="ref"/>
+                        <field name="date"/>
+                    </group>
                 </sheet>
             </form>
         </field>
