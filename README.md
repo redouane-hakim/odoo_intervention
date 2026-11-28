@@ -22,7 +22,7 @@ costum_addons/
 dump/
 ├── db.zip
 compose.yml
-request_test_exemple.sh
+request_test_example.sh
 ```
 
 ## Prérequis 
@@ -109,11 +109,12 @@ docker compose down
 ### digramme de model 
 <img width="11374" height="3968" alt="image" src="https://github.com/user-attachments/assets/50c787a6-9e27-476a-b295-eb3ee2ae8a34" />
 
-
+Comme on peut le voir dans le schéma, nous avons choisi de créer un nouveau modèle intervention, car aucun modèle existant ne permet de représenter correctement la relation entre les opérations d'entretien et de réparation des véhicules. En revanche, les véhicules peuvent être considérés comme des produits, puisque le système a principalement pour objectif de gérer leurs mouvements d'entrée et de sortie. Cette approche présente une certaine similarité avec le fonctionnement de stock.lot, que nous avons retenu comme solution. Ainsi que l'entreprise a principalement besoin d'assurer le suivi de ces mouvements. Il n'est donc pas nécessaire de mettre en place une gestion de stock complexe pour chaque véhicule. Un suivi basé sur stock.lot reste suffisant pour répondre à ce besoin.
 
 ### gestion des droits
 <img width="500" height="500" alt="Hiérarchie des droits d’intervention" src="https://github.com/user-attachments/assets/ad191fe6-789e-48fc-8333-a8c8dbbeba9a" />
 
+Le choix d'hériter de base.group_user au lieu d'utiliser directement le Superuser est lié à la gestion des permissions dans une entreprise. En effet, tous les employés n'ont pas forcément besoin d'accéder aux interventions. Par exemple, un employé du service des ressources humaines n'a pas nécessairement besoin de consulter ou de gérer les interventions. Il est donc préférable de partir d'un groupe de base et de définir les droits selon le rôle de chaque utilisateur. De même, donner les droits du Superuser à un administrateur des interventions serait trop risqué. Cet administrateur doit pouvoir gérer les interventions, mais il ne doit pas avoir accès à toutes les fonctionnalités du système, comme la gestion des utilisateurs ou des salaires. C'est pour cette raison que nous avons adopté la hiérarchie présentée dans l'image, afin de séparer les responsabilités et de limiter les accès selon les besoins de chaque utilisateur.
 
 
 
@@ -121,6 +122,7 @@ docker compose down
 
 <img width="7428" height="3104" alt="image" src="https://github.com/user-attachments/assets/30e0b627-c7ec-4748-83a6-b51b2542a2f7" />
 
+Pour la communication externe, comme il s'agit d'un échange entre deux systèmes , il est mieux de choisir la JSON-RPC au lieu de passer par une communication HTTP classique. Pour l'authentification, nous avons opté pour `bearer auth` (API Key) pour éviter d'utiliser directement un login et un mot de passe, qui peuvent présenter un risque s'ils sont interceptés ou volés. En plus, la clé API peut être renouvelée régulièrement(durée 1 jour) pour renforcer la sécurité des échanges et limiter les risques d'utilisation non autorisée. Enfin, le système externe utilise un utilisateur de type `Portal` pour effectuer les opérations nécessaires , qui permet d'éviter de consommer une licence utilisateur interne, tout en gardant un compte dédié à la communication entre les deux systèmes.
 
 ## Capture d'écrant du simulation de système externe
 
